@@ -1,12 +1,16 @@
 "use client";
 
 import { motion } from "motion/react";
-import { MapPin, Clock, Phone, Mail } from "lucide-react";
+import { MapPin, Clock, Phone, Mail, Globe } from "lucide-react";
 import InstagramIcon from "@/components/icons/InstagramIcon";
 
 const hours = [
-  { day: "Montag — Freitag", time: "10:00 — 19:00 Uhr" },
-  { day: "Samstag", time: "09:00 — 17:00 Uhr" },
+  { day: "Montag", time: "Geschlossen" },
+  { day: "Dienstag", time: "09:00 — 18:00 Uhr" },
+  { day: "Mittwoch", time: "09:00 — 18:00 Uhr" },
+  { day: "Donnerstag", time: "09:00 — 18:00 Uhr" },
+  { day: "Freitag", time: "09:00 — 18:00 Uhr" },
+  { day: "Samstag", time: "09:00 — 18:00 Uhr" },
   { day: "Sonntag", time: "Geschlossen" },
 ];
 
@@ -45,15 +49,21 @@ export default function ContactSection() {
               <h3 className="font-heading text-xl text-[#2C2420] mb-5">Kontakt</h3>
               <ul className="space-y-3">
                 {[
-                  { icon: MapPin, label: "Musterstraße 12, 12345 Musterstadt" },
-                  { icon: Phone, label: "+49 123 456 789" },
-                  { icon: Mail, label: "info@nuscha-naegel.de" },
-                ].map(({ icon: Icon, label }) => (
+                  { icon: MapPin, label: "Bahnhofstraße 2, 72764 Reutlingen" },
+                  { icon: Phone, label: "0179 4765945", href: "tel:+491794765945" },
+                  { icon: Globe, label: "ighla.com", href: "https://ighla.com" },
+                ].map(({ icon: Icon, label, href }) => (
                   <li key={label} className="flex items-center gap-3 text-[#7A5C54] text-sm">
                     <div className="w-9 h-9 rounded-full bg-[#F8E1E7] flex items-center justify-center flex-shrink-0">
                       <Icon size={15} className="text-[#6B2737]" />
                     </div>
-                    <span>{label}</span>
+                    {href ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-[#6B2737] transition-colors">
+                        {label}
+                      </a>
+                    ) : (
+                      <span>{label}</span>
+                    )}
                   </li>
                 ))}
                 <li className="flex items-center gap-3 text-[#7A5C54] text-sm">
@@ -78,16 +88,16 @@ export default function ContactSection() {
                 <Clock size={16} className="inline mr-2 text-[#D4AF7A]" />
                 Öffnungszeiten
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-2">
                 {hours.map(({ day, time }) => (
                   <li
                     key={day}
-                    className="flex justify-between items-center py-2 border-b border-[#E8D5CC] last:border-0"
+                    className="flex justify-between items-center py-1.5 border-b border-[#E8D5CC] last:border-0"
                   >
                     <span className="text-sm text-[#7A5C54]">{day}</span>
                     <span
                       className={`text-sm font-medium ${
-                        time === "Geschlossen" ? "text-[#6B2737]" : "text-[#2C2420]"
+                        time === "Geschlossen" ? "text-[#6B2737]/70 italic" : "text-[#2C2420]"
                       }`}
                     >
                       {time}
@@ -99,13 +109,13 @@ export default function ContactSection() {
 
             {/* CTA */}
             <motion.a
-              href="mailto:info@nuscha-naegel.de"
+              href="tel:+491794765945"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-flex items-center gap-3 px-8 py-4 bg-[#6B2737] text-[#FAF7F5] text-sm tracking-[0.3em] uppercase rounded-full hover:bg-[#5a1f2e] transition-colors duration-300 cursor-pointer"
             >
-              <Mail size={16} />
-              Termin anfragen
+              <Phone size={16} />
+              Jetzt anrufen
             </motion.a>
           </motion.div>
 
@@ -115,14 +125,14 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="rounded-2xl overflow-hidden border border-[#E8D5CC] shadow-sm min-h-[350px]"
+            className="rounded-2xl overflow-hidden border border-[#E8D5CC] shadow-sm min-h-[400px]"
           >
             <iframe
-              title="Nuscha Nägel Standort"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2428.0!2d13.4050!3d52.5200!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTLCsDMxJzEyLjAiTiAxM8KwMjQnMTguMCJF!5e0!3m2!1sde!2sde!4v1234567890"
+              title="Nuscha Nägel — Bahnhofstraße 2, Reutlingen"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2643.0!2d9.2119!3d48.4922!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799fc5e3a9e0001%3A0x0!2sBahnhofstra%C3%9Fe+2%2C+72764+Reutlingen!5e0!3m2!1sde!2sde!4v1700000000000"
               width="100%"
               height="100%"
-              style={{ border: 0, minHeight: "350px" }}
+              style={{ border: 0, minHeight: "400px" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

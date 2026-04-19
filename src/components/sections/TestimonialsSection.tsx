@@ -6,28 +6,28 @@ import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Sarah M.",
+    name: "Anna-Lena Böhler",
     rating: 5,
-    text: "Nuscha ist absolut talentiert! Meine Gel-Nägel halten immer super lange und sehen jedes Mal traumhaft aus. Das Studio ist wunderschön eingerichtet und ich fühle mich sofort wohl.",
-    service: "Gel-Nägel",
+    text: "Ich bin schon lange Kundin bei Nuscha und freue mich alle drei Wochen auf die Behandlung bei ihr. Sie ist ein Sonnenschein, arbeitet sehr sauber und ordentlich und das Ergebnis begeistert mich jedes Mal aufs Neue. Für mich die beste Nageldesignerin in der Umgebung.",
+    service: "Stammkundin",
   },
   {
-    name: "Laura K.",
+    name: "Claudia Pacia",
     rating: 5,
-    text: "Das beste Nagelstudio, das ich je besucht habe! Die Nail-Art ist unglaublich filigran und genau so geworden, wie ich es mir vorgestellt hatte. Absolut empfehlenswert!",
-    service: "Nail-Art",
+    text: "Jedes Mal gehe ich mit einem Wow-Effekt aus dem Nagelstudio. Sie ist sehr nett, arbeitet sehr sauber, sehr präzise und ist sehr kreativ.",
+    service: "Nageldesign",
   },
   {
-    name: "Jana W.",
+    name: "Ines Hammour",
     rating: 5,
-    text: "Ich gehe seit über 2 Jahren zu Nuscha und bin jedes Mal begeistert. Sehr professionell, herzlich und immer auf dem neuesten Trend. Nie wieder woanders!",
-    service: "Maniküre & Pediküre",
+    text: "Nuscha macht ihre Arbeit sehr gut! Eine liebe Frau die dir eine schöne Zeit bereitet! Ich kann sie empfehlen.",
+    service: "Nagelstudio",
   },
   {
-    name: "Maria T.",
+    name: "Google-Kundin",
     rating: 5,
-    text: "Die Atmosphäre im Studio ist so entspannt und gemütlich. Nuscha nimmt sich viel Zeit für jeden Kunden. Meine Nägel sehen aus wie aus einem Magazin!",
-    service: "Gel-Nägel & Nail-Art",
+    text: "Sehr gutes Nagelstudio, super nett und sehr saubere Arbeit — finde ich mega.",
+    service: "Nagelstudio",
   },
 ];
 
@@ -65,17 +65,27 @@ export default function TestimonialsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-16"
+          className="text-center mb-6"
         >
           <p className="text-[#D4AF7A] text-xs tracking-[0.4em] uppercase mb-4 font-light">
             Was Kunden sagen
           </p>
           <h2 className="font-heading text-4xl md:text-5xl text-white mb-4">Bewertungen</h2>
-          <div className="w-12 h-px bg-[#D4AF7A] mx-auto" />
+          {/* Google Rating Badge */}
+          <div className="flex items-center justify-center gap-2 mt-4">
+            <div className="flex gap-0.5">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} size={16} className="fill-[#D4AF7A] text-[#D4AF7A]" />
+              ))}
+            </div>
+            <span className="text-white font-semibold text-lg">5,0</span>
+            <span className="text-white/50 text-sm">· 30 Google-Rezensionen</span>
+          </div>
+          <div className="w-12 h-px bg-[#D4AF7A] mx-auto mt-6" />
         </motion.div>
 
         {/* Carousel */}
-        <div className="relative">
+        <div className="relative mt-10">
           <AnimatePresence custom={direction} mode="wait">
             <motion.div
               key={current}
@@ -94,12 +104,10 @@ export default function TestimonialsSection() {
                 ))}
               </div>
 
-              {/* Quote */}
               <blockquote className="font-heading text-xl md:text-2xl text-white/95 leading-relaxed mb-8 italic">
                 &ldquo;{testimonials[current].text}&rdquo;
               </blockquote>
 
-              {/* Author */}
               <div>
                 <p className="text-[#D4AF7A] font-semibold text-sm tracking-wide">
                   {testimonials[current].name}
@@ -111,7 +119,6 @@ export default function TestimonialsSection() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Nav buttons */}
           <button
             onClick={prev}
             className="absolute left-0 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-colors cursor-pointer"
@@ -137,7 +144,7 @@ export default function TestimonialsSection() {
               className={`transition-all duration-300 rounded-full cursor-pointer ${
                 i === current ? "w-6 h-2 bg-[#D4AF7A]" : "w-2 h-2 bg-white/30 hover:bg-white/60"
               }`}
-              aria-label={`Testimonial ${i + 1}`}
+              aria-label={`Bewertung ${i + 1}`}
             />
           ))}
         </div>

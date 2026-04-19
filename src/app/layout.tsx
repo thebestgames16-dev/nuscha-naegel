@@ -16,13 +16,13 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Nuscha Nägel — Elegantes Nagelstudio",
+  title: "Nuscha Nägel — Nagelstudio in Reutlingen",
   description:
-    "Professionelles Nagelstudio für Maniküre, Gel-Nägel, Nail-Art und Pediküre. Luxuriöse Pflege für schöne Hände und Füße.",
-  keywords: ["Nagelstudio", "Maniküre", "Gel-Nägel", "Nail-Art", "Pediküre", "Nuscha Nägel"],
+    "Professionelles Nagelstudio in Reutlingen. Maniküre, Gel-Nägel, Nail-Art, Pediküre & Microblading. Bahnhofstraße 2 · ⭐ 5,0 bei Google.",
+  keywords: ["Nagelstudio Reutlingen", "Maniküre Reutlingen", "Gel-Nägel", "Nail-Art", "Microblading", "Nuscha Nägel"],
   openGraph: {
-    title: "Nuscha Nägel — Elegantes Nagelstudio",
-    description: "Luxuriöse Nagelpflege auf höchstem Niveau.",
+    title: "Nuscha Nägel — Nagelstudio in Reutlingen",
+    description: "Professionelles Nagelstudio in Reutlingen · 5,0 Sterne · Bahnhofstraße 2.",
     type: "website",
     locale: "de_DE",
   },
