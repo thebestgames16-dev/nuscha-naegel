@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-geist-mono);
+
+  --color-rose: #F8E1E7;
+  --color-gold: #D4AF7A;
+  --color-burgundy: #6B2737;
+  --color-offwhite: #FAF7F5;
+  --color-graphite: #2C2420;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  --background: #FAF7F5;
+  --foreground: #2C2420;
+  --card: #FFFFFF;
+  --card-foreground: #2C2420;
+  --primary: #6B2737;
+  --primary-foreground: #FAF7F5;
+  --secondary: #F8E1E7;
+  --secondary-foreground: #2C2420;
+  --muted: #F5EDE8;
+  --muted-foreground: #7A5C54;
+  --accent: #D4AF7A;
+  --accent-foreground: #2C2420;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #E8D5CC;
+  --input: #E8D5CC;
+  --ring: #D4AF7A;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body), 'Lato', sans-serif;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading), 'Playfair Display', serif;
+    line-height: 1.2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .gold-gradient {
+    background: linear-gradient(135deg, #D4AF7A 0%, #B8924E 100%);
+  }
+  .rose-gradient {
+    background: linear-gradient(135deg, #F8E1E7 0%, #F0C4D0 100%);
+  }
+  .section-padding {
+    @apply py-20 md:py-28 px-4;
+  }
+}
